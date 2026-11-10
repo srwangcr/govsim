@@ -1,0 +1,28 @@
+{
+  "name": "govsim",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter @govsim/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "engine:test": "cargo test --workspace",
+    "engine:check": "cargo check --workspace --all-targets",
+    "wasm:build": "cargo build -p govsim-wasm --target wasm32-unknown-unknown --release && wasm-bindgen --target web --out-dir apps/web/public/engine/pkg target/wasm32-unknown-unknown/release/govsim_wasm.wasm",
+    "api:dev": "dotnet watch --project apps/api/GovSim.Api run",
+    "api:build": "dotnet build apps/api/GovSim.Api -c Release",
+    "db:migrate": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f db/migrations/0001_init.sql",
+    "db:seed": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f db/seeds/seed.sql",
+    "stack:up": "docker compose -f infra/docker-compose.yml up --build",
+    "stack:down": "docker compose -f infra/docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

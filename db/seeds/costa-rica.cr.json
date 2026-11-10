@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.0.0",
+  "country": {
+    "iso2": "CR",
+    "iso3": "CRI",
+    "name": "Costa Rica",
+    "currency": "CRC",
+    "currencyMinorUnit": 2,
+    "locale": "es-CR",
+    "timezone": "America/Costa_Rica",
+    "incomeGroup": "upperMiddleIncome"
+  },
+  "structural": {
+    "laborSupplyElasticity": 0.3,
+    "capitalMobility": 0.45,
+    "marginalPropensityToConsume": 0.7,
+    "informalityShare": 0.2,
+    "taxEvasionRate": 0.1,
+    "nairu": 0.09,
+    "inflationTarget": 0.03,
+    "potentialGrowth": 0.035,
+    "fiscalMultiplier": 1.1,
+    "custom": {
+      "okunCoefficient": 0.4,
+      "phillipsSlope": 0.6
+    }
+  },
+  "fiscalAnchors": {
+    "personalIncomeLaborSchedule": "renta_trabajo",
+    "personalIncomeCapitalSchedule": "renta_capital",
+    "socialContributionsScheme": "ccss",
+    "consumptionTaxFallbackRate": 0.13
+  },
+  "baselinePolicy": {
+    "schemaVersion": "1.0.0",
+    "id": "cr-baseline-2025",
+    "version": 1,
+    "label": "Costa Rica · línea base 2025 (ilustrativa)",
+    "jurisdictionId": "CRI",
+    "axis": "center",
+    "effectiveFrom": "2025-01-01",
+    "taxSystem": {
+      "schedules": [
+        {
+          "id": "renta_trabajo",
+          "kind": "personalIncome",
+          "periodicity": "quarterly",
+          "base": {
+            "source": "grossLaborIncome",
+            "subtract": ["employeeSocialContributions"],
+            "floor": 0
+          },
+          "deductions": [
+            { "id": "work_expenses", "type": "fixed", "amount": 2000000 }
+          ],
+          "layers": [
+            {
+              "id": "national",
+              "priority": 0,
+              "brackets": [
+                { "upTo": 276600000, "rate": 0.0 },
+                { "upTo": 405600000, "rate": 0.1 },
+                { "upTo": 711900000, "rate": 0.15 },
+                { "upTo": 1422600000, "rate": 0.2 },
+                { "upTo": null, "rate": 0.25 }
+              ]
+            }
+          ],
+          "credits": [
+            {
+              "id": "family_credit",
+              "type": "perDependent",
+              "amount": 1000000,
+              "maxDependents": 4,
+              "refundable": false
+            }
+          ],
+          "rounding": "nearest"
+        },
+        {
+          "id": "renta_capital",
+          "kind": "personalIncome",
+          "periodicity": "quarterly",
+          "base": {
+            "source": "capitalIncome",
+            "subtract": [],
+            "floor": 0
+          },
+          "layers": [
+            {
+              "id": "national",
+              "priority": 0,
+              "brackets": [
+                { "upTo": 50000000, "rate": 0.15 },
+                { "upTo": null, "rate": 0.2 }
+              ]
+            }
+          ],
+          "rounding": "nearest"
+        }
+      ],
+      "contributions": [
+        {
+          "id": "ccss",
+          "baseSource": "grossLaborIncome",
+          "periodicity": "quarterly",
+          "floor": 105000000,
+          "ceiling": 300000000,
+          "components": [
+            {
+              "id": "health_pension",
+              "employeeRate": 0.1067,
+              "employerRate": 0.2667
+            }
+          ]
+        }
+      ],
+      "consumptionTaxes": [
+        { "category": "food", "rate": 0.01 },
+        { "category": "housing", "rate": 0.04 },
+        { "category": "transport", "rate": 0.13 },
+        { "category": "other", "rate": 0.13 }
+      ]
+    },
+    "labor": {
+      "minimumWage": 105000000,
+      "workingHoursPerWeek": 48,
+      "retirementAge": 65,
+      "collectiveBargainingCoverage": 0.2,
+      "payrollTaxReduction": 0.0,
+      "unemploymentBenefit": {
+        "replacementRate": 0.5,
+        "durationMonths": 12,
+        "eligibility": { "op": "var", "name": "isUnemployed" },
+        "minAmount": 50000000,
+        "maxAmount": 150000000
+      }
+    },
+    "transfers": [
+      {
+        "id": "family_allowance",
+        "label": "Asignación familiar",
+        "eligibility": {
+          "op": "gt",
+          "lhs": { "op": "var", "name": "dependents" },
+          "rhs": { "op": "const", "value": 0 }
+        },
+        "amount": {
+          "type": "perDependent",
+          "amount": 2500000,
+          "maxDependents": 4
+        },
+        "phaseOut": {
+          "incomeSource": "grossLaborIncome",
+          "threshold": 80000000,
+          "rate": 0.2
+        }
+      }
+    ],
+    "spending": [
+      { "id": "social_protection", "category": "socialProtection", "annualAmount": 120000000000000 },
+      { "id": "health", "category": "health", "annualAmount": 40000000000000 },
+      { "id": "education", "category": "education", "annualAmount": 50000000000000 },
+      { "id": "other_services", "category": "other", "annualAmount": 40000000000000 }
+    ],
+    "fiscalRule": {
+      "deficitCap": 0.06,
+      "debtTarget": 1.4,
+      "expenditureGrowthCap": 0.04,
+      "stabilizationFund": false
+    },
+    "behavioralOverrides": {},
+    "metadata": {
+      "createdAt": "2025-01-01",
+      "author": "GovSim",
+      "description": "Perfil de demostración para validar que el motor no contiene reglas de España.",
+      "tags": ["baseline", "costa-rica", "illustrative"]
+    }
+  },
+  "baseline": {
+    "period": { "year": 2025, "quarter": 1 },
+    "population": {
+      "total": 5200000,
+      "workingAge": 3900000,
+      "households": 1700000
+    },
+    "labor": {
+      "laborForce": 2400000,
+      "employed": 2200000,
+      "unemployed": 200000,
+      "inactive": 1500000,
+      "unemploymentRate": 0.0833,
+      "participationRate": 0.6154,
+      "averageWage": 150000000,
+      "minimumWage": 105000000,
+      "informalShare": 0.2
+    },
+    "output": {
+      "gdpNominal": 120000000000000,
+      "gdpReal": 120000000000000,
+      "potentialGdp": 122000000000000,
+      "outputGap": -0.0164,
+      "householdConsumption": 75000000000000,
+      "governmentConsumption": 20000000000000,
+      "investment": 25000000000000,
+      "exports": 35000000000000,
+      "imports": 35000000000000
+    },
+    "prices": {
+      "cpiIndex": 100,
+      "inflationRate": 0.02,
+      "coreInflation": 0.02,
+      "gdpDeflator": 100
+    },
+    "publicFinance": {
+      "revenue": 115000000000000,
+      "expenditure": 130000000000000,
+      "deficit": -15000000000000,
+      "debt": 650000000000000,
+      "debtToGdp": 1.354,
+      "revenueBySource": {
+        "incomeTax": 45000000000000,
+        "socialContributions": 35000000000000,
+        "vat": 25000000000000,
+        "other": 10000000000000
+      },
+      "expenditureByFunction": {
+        "socialProtection": 60000000000000,
+        "health": 25000000000000,
+        "education": 25000000000000,
+        "other": 20000000000000
+      }
+    },
+    "external": {
+      "currentAccount": 2000000000000,
+      "tradeBalance": -1000000000000,
+      "exports": 35000000000000,
+      "imports": 36000000000000,
+      "exchangeRateUsd": 520.0,
+      "reserves": 7000000000000
+    },
+    "distribution": [
+      {
+        "id": "low_income_employed",
+        "weight": 500000,
+        "members": 2.2,
+        "dependents": 0.8,
+        "grossLaborIncome": 35000000,
+        "capitalIncome": 500000,
+        "transfersReceived": 1000000,
+        "consumption": {
+          "food": 12000000,
+          "housing": 10000000,
+          "transport": 3000000,
+          "other": 5000000
+        },
+        "employmentStatus": "employed",
+        "informal": true,
+        "region": "CR-SJ"
+      },
+      {
+        "id": "middle_income_employed",
+        "weight": 800000,
+        "members": 2.6,
+        "dependents": 0.3,
+        "grossLaborIncome": 60000000,
+        "capitalIncome": 3000000,
+        "transfersReceived": 0,
+        "consumption": {
+          "food": 15000000,
+          "housing": 18000000,
+          "transport": 6000000,
+          "other": 11000000
+        },
+        "employmentStatus": "employed",
+        "informal": false,
+        "region": "CR-SJ"
+      },
+      {
+        "id": "high_income_employed",
+        "weight": 250000,
+        "members": 2.9,
+        "dependents": 0.2,
+        "grossLaborIncome": 120000000,
+        "capitalIncome": 20000000,
+        "transfersReceived": 0,
+        "consumption": {
+          "food": 20000000,
+          "housing": 25000000,
+          "transport": 10000000,
+          "other": 25000000
+        },
+        "employmentStatus": "employed",
+        "informal": false,
+        "region": "CR-SJ"
+      },
+      {
+        "id": "unemployed",
+        "weight": 150000,
+        "members": 2.4,
+        "dependents": 1.1,
+        "grossLaborIncome": 0,
+        "capitalIncome": 200000,
+        "transfersReceived": 8000000,
+        "consumption": {
+          "food": 8000000,
+          "housing": 8000000,
+          "transport": 1500000,
+          "other": 2500000
+        },
+        "employmentStatus": "unemployed",
+        "informal": false,
+        "region": "CR-SJ"
+      }
+    ],
+    "provenance": [
+      {
+        "source": "worldbank",
+        "indicator": "NY.GDP.MKTP.CN",
+        "vintage": "2025Q1",
+        "retrievedAt": "2025-04-30",
+        "method": "quarterly_interpolation",
+        "url": "https://api.worldbank.org/v2/country/CRI/indicator/NY.GDP.MKTP.CN"
+      }
+    ]
+  },
+  "dataBindings": [
+    {
+      "canonical": "gdpNominalLocal",
+      "source": "worldbank",
+      "sourceIndicator": "NY.GDP.MKTP.CN",
+      "unit": "majorCurrency",
+      "frequency": "annual",
+      "scale": 1.0,
+      "transform": { "type": "identity" },
+      "vintage": "2025"
+    },
+    {
+      "canonical": "unemploymentRate",
+      "source": "worldbank",
+      "sourceIndicator": "SL.UEM.TOTL.ZS",
+      "unit": "ratio",
+      "frequency": "annual",
+      "scale": 1.0,
+      "transform": { "type": "percentToRate" },
+      "vintage": "2025"
+    },
+    {
+      "canonical": "population",
+      "source": "worldbank",
+      "sourceIndicator": "SP.POP.TOTL",
+      "unit": "count",
+      "frequency": "annual",
+      "scale": 1.0,
+      "transform": { "type": "identity" },
+      "vintage": "2025"
+    },
+    {
+      "canonical": "publicDebt",
+      "source": "worldbank",
+      "sourceIndicator": "GC.DOD.TOTL.GD.ZS",
+      "unit": "ratio",
+      "frequency": "annual",
+      "scale": 1.0,
+      "transform": { "type": "percentToRate" },
+      "vintage": "2025"
+    }
+  ],
+  "version": 1,
+  "effectiveFrom": "2025-01-01",
+  "checksum": null
+}
