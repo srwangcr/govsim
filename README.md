@@ -238,6 +238,17 @@ Estado de la última pasada:
 
 Pendiente de verificar en un host con PostgreSQL/Docker: build de las imágenes, `docker compose up`, ejecución real de la migración y el seed, y pruebas de integración de la API contra la base. Consulta [docs/runbooks/local-stack.md](docs/runbooks/local-stack.md).
 
+## Hoja de ruta de madurez tecnológica (TRL 4 -> TRL 9)
+
+Estado actual: **TRL 4** (motor agnóstico en Rust/Wasm, contratos Zod, API .NET 8 y PWA validados en entorno de desarrollo local con semillas de España y Costa Rica).
+
+- [x] **TRL 4 — Validación de componentes en laboratorio:** Motor fiscal pareado en Rust (`policy-core`, `fiscal-engine`), compilación Wasm en Web Worker, contratos Zod, API .NET 8 con PostgreSQL JSONB/Redis y PWA React con gráficos ECharts.
+- [ ] **TRL 5 — Validación de stack integrado en entorno relevante:** Ejecutar suite completa sobre Docker Compose (PostgreSQL 16 + Redis 7 + Nginx), validar migraciones SQL, seeds reales y pruebas de integración end-to-end de la API contra base de datos.
+- [ ] **TRL 6 — Demostración de prototipo con datos macro reales:** Ingesta automatizada (`data-pipeline`) de series históricas reales (BCCR/INEC para Costa Rica, INE/Banco de España para España) con calibración residual verificada contra presupuestos ejecutados.
+- [ ] **TRL 7 — Piloto en entorno operativo:** Despliegue en nube/VPS con TLS, autenticación OAuth2/OIDC multi-usuario, auditoría de escenarios y pruebas de carga concurrente con usuarios analistas o académicos.
+- [ ] **TRL 8 — Sistema calificado para producción:** Auditoría de invariantes numéricas (`i64` / puntos básicos), versionado inmutable de esquemas de política, observabilidad OpenTelemetry y backups automatizados de PostgreSQL.
+- [ ] **TRL 9 — Operación nominal en producción:** Plataforma operando de forma continua para evaluación de reformas fiscales y presupuestarias con paquetes país mantenidos por la comunidad o instituciones.
+
 ## Licencia
 
 MIT. Ver [LICENSE](LICENSE).
