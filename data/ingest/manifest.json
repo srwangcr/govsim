@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "countries": {
+    "ESP": {
+      "bindings": [
+        {
+          "canonical": "gdpNominalLocal",
+          "source": "worldbank",
+          "sourceIndicator": "NY.GDP.MKTP.CN",
+          "unit": "majorCurrency",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "identity" },
+          "vintage": "2024"
+        },
+        {
+          "canonical": "unemploymentRate",
+          "source": "worldbank",
+          "sourceIndicator": "SL.UEM.TOTL.ZS",
+          "unit": "ratio",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "percentToRate" },
+          "vintage": "2024"
+        },
+        {
+          "canonical": "population",
+          "source": "worldbank",
+          "sourceIndicator": "SP.POP.TOTL",
+          "unit": "count",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "identity" },
+          "vintage": "2024"
+        },
+        {
+          "canonical": "cpi",
+          "source": "worldbank",
+          "sourceIndicator": "FP.CPI.TOTL",
+          "unit": "index",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "identity" },
+          "vintage": "2024"
+        },
+        {
+          "canonical": "publicDebt",
+          "source": "worldbank",
+          "sourceIndicator": "GC.DOD.TOTL.GD.ZS",
+          "unit": "ratio",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "percentToRate" },
+          "vintage": "2024"
+        }
+      ],
+      "calibration": {
+        "gdpNominal": {
+          "source": "bde",
+          "indicator": "D_UNFKA020",
+          "monetary": true,
+          "unitScale": 1000000000.0,
+          "toQuarterly": true,
+          "description": "PIB nominal trimestral del Banco de España, miles de millones de EUR"
+        },
+        "publicRevenue": {
+          "source": "eurostat",
+          "indicator": "gov_10a_main:TR",
+          "monetary": true,
+          "unitScale": 1000000.0,
+          "toQuarterly": true,
+          "description": "Ingresos ejecutados de las AAPP (Eurostat, MIO_EUR)"
+        },
+        "publicExpenditure": {
+          "source": "eurostat",
+          "indicator": "gov_10a_main:TE",
+          "monetary": true,
+          "unitScale": 1000000.0,
+          "toQuarterly": true,
+          "description": "Gastos ejecutados de las AAPP (Eurostat, MIO_EUR)"
+        },
+        "publicDebtRatio": {
+          "source": "worldbank",
+          "indicator": "GC.DOD.TOTL.GD.ZS",
+          "unitScale": 1.0,
+          "toQuarterly": false,
+          "percentToRate": true,
+          "description": "Deuda pública como fracción del PIB (World Bank)"
+        }
+      }
+    },
+    "CRI": {
+      "bindings": [
+        {
+          "canonical": "gdpNominalLocal",
+          "source": "worldbank",
+          "sourceIndicator": "NY.GDP.MKTP.CN",
+          "unit": "majorCurrency",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "identity" },
+          "vintage": "2024"
+        },
+        {
+          "canonical": "unemploymentRate",
+          "source": "worldbank",
+          "sourceIndicator": "SL.UEM.TOTL.ZS",
+          "unit": "ratio",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "percentToRate" },
+          "vintage": "2024"
+        },
+        {
+          "canonical": "population",
+          "source": "worldbank",
+          "sourceIndicator": "SP.POP.TOTL",
+          "unit": "count",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "identity" },
+          "vintage": "2024"
+        },
+        {
+          "canonical": "cpi",
+          "source": "worldbank",
+          "sourceIndicator": "FP.CPI.TOTL",
+          "unit": "index",
+          "frequency": "annual",
+          "scale": 1.0,
+          "transform": { "type": "identity" },
+          "vintage": "2024"
+        }
+      ],
+      "calibration": {
+        "gdpNominal": {
+          "source": "worldbank",
+          "indicator": "NY.GDP.MKTP.CN",
+          "monetary": true,
+          "unitScale": 1.0,
+          "toQuarterly": true,
+          "description": "PIB nominal anual del Banco Mundial repartido en 4 trimestres"
+        }
+      }
+    }
+  }
+}

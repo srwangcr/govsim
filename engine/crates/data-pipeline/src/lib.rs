@@ -1,6 +1,8 @@
 //! Normalización de fuentes externas al vocabulario canónico del motor.
 //! El motor nunca ve `NY.GDP.MKTP.CN` ni campos específicos del Banco Mundial.
 
+pub mod snapshot;
+
 use std::collections::BTreeMap;
 
 use policy_core::{

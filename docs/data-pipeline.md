@@ -65,7 +65,27 @@ assert!((normalized.value - 0.121).abs() < 1e-12);
 assert_eq!(normalized.period.year, 2023);
 ```
 
-El pipeline no se expone todavía como binario CLI. La API pública es la librería; un job de importación puede construir `RawObservation` desde CSV/JSON y persistir la procedencia en `data_imports`.
+## Ingesta reproducible (CLI)
+
+El pipeline sí se expone como binario `govsim-ingest`. La descarga y la normalización están separadas deliberadamente:
+
+1. `tools/fetch_indicators.py` consulta fuentes públicas sin credenciales y escribe `data/snapshots/<ISO3>-<AÑO>.json`. Cada snapshot contiene `source`, `url` implícita por fuente, licencia, `retrievedAt`, observaciones y un `checksum` SHA-256 canónico. Las series no disponibles se declaran en `unavailable`; nunca se inventa un valor.
+2. `govsim-ingest` trabaja **offline**: verifica el checksum, aplica los bindings de `data/ingest/manifest.json`, emite un informe JSON y sentencias `INSERT` para `data_imports`.
+
+```bash
+python3 tools/fetch_indicators.py                    # solo red: descarga y sella
+python3 tools/fetch_indicators.py --check            # sin red: verifica SHA-256
+cargo run -p data-pipeline --bin govsim-ingest -- \
+  --snapshot data/snapshots/ESP-2024.json \
+  --manifest data/ingest/manifest.json \
+  --minor-unit 2 \
+  --report data/imports/ESP-2024.report.json \
+  --sql data/imports/ESP-2024.sql
+```
+
+Fuentes actuales: Banco de España (`D_UNFKA020`, PIB nominal trimestral), Eurostat (`gov_10a_main`, ingresos y gastos ejecutados de las AAPP) y World Bank Open Data (macro agregados de España y Costa Rica). `data/ingest/manifest.json` declara qué serie ancla cada magnitud, su escala de unidades y si es flujo anual que debe repartirse en cuatro trimestres.
+
+El informe distingue `bindings` (series canónicas), `calibration` (anclajes ya ejecutados) y `unavailable`. Solo las magnitudes marcadas como `monetary` se convierten a unidades menores; una razón deuda/PIB se conserva como fracción.
 
 ## Transformaciones
 

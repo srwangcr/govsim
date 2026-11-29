@@ -1,0 +1,19 @@
+# Rust
+/target/
+
+# Node / pnpm
+node_modules/
+dist/
+*.tsbuildinfo
+
+# .NET (delimitado a apps/api para no ignorar src/bin de Rust)
+apps/api/**/bin/
+apps/api/**/obj/
+
+# Entorno local
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store

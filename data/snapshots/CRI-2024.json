@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "country": "CRI",
+  "year": 2024,
+  "retrievedAt": "2026-11-28T05:21:40+00:00",
+  "sources": [
+    {
+      "id": "worldbank",
+      "name": "World Bank Open Data",
+      "license": "https://datahelpdesk.worldbank.org/knowledgebase/articles/119890-what-is-the-license"
+    }
+  ],
+  "unavailable": [
+    {
+      "source": "worldbank",
+      "indicator": "GC.DOD.TOTL.GD.ZS",
+      "reason": "sin observaciones en la ventana consultada"
+    }
+  ],
+  "series": [
+    {
+      "source": "worldbank",
+      "indicator": "FP.CPI.TOTL",
+      "period": "2024",
+      "value": 143.102254014445,
+      "unit": "",
+      "description": "Consumer price index (2010 = 100)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "NY.GDP.MKTP.CN",
+      "period": "2024",
+      "value": 49819173500000.0,
+      "unit": "major currency units",
+      "description": "GDP (current LCU)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "SL.UEM.TOTL.ZS",
+      "period": "2024",
+      "value": 6.936,
+      "unit": "",
+      "description": "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "SP.POP.TOTL",
+      "period": "2024",
+      "value": 5129910.0,
+      "unit": "",
+      "description": "Population, total"
+    }
+  ],
+  "checksum": "bf066546b38b94caba4f9ee7b0163192676245d81dab585790624d6b62db8416"
+}

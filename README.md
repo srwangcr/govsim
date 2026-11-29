@@ -220,7 +220,7 @@ Estado de la última pasada:
 
 | Comprobación | Resultado |
 | --- | --- |
-| `cargo test --workspace --offline` | OK, 9 tests |
+| `cargo test --workspace --offline` | OK, 12 tests (2 con snapshots públicos verificados) |
 | `cargo clippy --workspace --all-targets -- -D warnings` | OK |
 | `cargo fmt --all -- --check` | OK |
 | `pnpm test` | OK, 9 tests de contratos y seeds |
@@ -235,16 +235,18 @@ Estado de la última pasada:
 | API `/health/ready` sin PostgreSQL | 503 `degraded`, esperado |
 | `POST /api/policies/validate` | 200 válido, 400 con ruta de campo |
 | Parseo SQL con `pglast` | OK (migración y seed) |
+| Migración + `data/imports/*.sql` en PostgreSQL 16 (contenedor temporal) | OK, 4 filas en `data_imports` |
+| Snapshots públicos verificados (`--check`) | OK, ESP y CRI |
 
 Pendiente de verificar en un host con PostgreSQL/Docker: build de las imágenes, `docker compose up`, ejecución real de la migración y el seed, y pruebas de integración de la API contra la base. Consulta [docs/runbooks/local-stack.md](docs/runbooks/local-stack.md).
 
 ## Hoja de ruta de madurez tecnológica (TRL 4 -> TRL 9)
 
-Estado actual: **TRL 4** (motor agnóstico en Rust/Wasm, contratos Zod, API .NET 8 y PWA validados en entorno de desarrollo local con semillas de España y Costa Rica).
+Estado actual: **TRL 6 demostrado localmente en el núcleo de ingesta/calibración** (motor Rust/Wasm, contratos Zod, API .NET 8 y PWA validados en desarrollo; snapshots públicos verificados y calibración residual reproducible). La validación integral del stack en Docker sigue pendiente; ver [docs/trl6-evidence.md](docs/trl6-evidence.md).
 
 - [x] **TRL 4 — Validación de componentes en laboratorio:** Motor fiscal pareado en Rust (`policy-core`, `fiscal-engine`), compilación Wasm en Web Worker, contratos Zod, API .NET 8 con PostgreSQL JSONB/Redis y PWA React con gráficos ECharts.
 - [ ] **TRL 5 — Validación de stack integrado en entorno relevante:** Ejecutar suite completa sobre Docker Compose (PostgreSQL 16 + Redis 7 + Nginx), validar migraciones SQL, seeds reales y pruebas de integración end-to-end de la API contra base de datos.
-- [ ] **TRL 6 — Demostración de prototipo con datos macro reales:** Ingesta automatizada (`data-pipeline`) de series históricas reales (BCCR/INEC para Costa Rica, INE/Banco de España para España) con calibración residual verificada contra presupuestos ejecutados.
+- [x] **TRL 6 — Demostración de prototipo con datos macro reales:** Ingesta automatizada (`data-pipeline`) de series históricas reales (BdE + Eurostat + World Bank para España; World Bank para Costa Rica) con calibración residual verificada contra presupuestos ejecutados. Evidencia: `docs/trl6-evidence.md`, `data/snapshots/`, `data/imports/` y `engine/crates/fiscal-engine/tests/real_data_calibration.rs`. La API del BCCR exige credencial de suscripción, por lo que Costa Rica usa World Bank y declara como no disponible la serie de deuda.
 - [ ] **TRL 7 — Piloto en entorno operativo:** Despliegue en nube/VPS con TLS, autenticación OAuth2/OIDC multi-usuario, auditoría de escenarios y pruebas de carga concurrente con usuarios analistas o académicos.
 - [ ] **TRL 8 — Sistema calificado para producción:** Auditoría de invariantes numéricas (`i64` / puntos básicos), versionado inmutable de esquemas de política, observabilidad OpenTelemetry y backups automatizados de PostgreSQL.
 - [ ] **TRL 9 — Operación nominal en producción:** Plataforma operando de forma continua para evaluación de reformas fiscales y presupuestarias con paquetes país mantenidos por la comunidad o instituciones.

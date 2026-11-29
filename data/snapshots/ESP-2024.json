@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "country": "ESP",
+  "year": 2024,
+  "retrievedAt": "2026-11-28T05:21:40+00:00",
+  "sources": [
+    {
+      "id": "worldbank",
+      "name": "World Bank Open Data",
+      "license": "https://datahelpdesk.worldbank.org/knowledgebase/articles/119890-what-is-the-license"
+    },
+    {
+      "id": "bde",
+      "name": "Banco de España",
+      "license": "https://www.bde.es/webbe/es/estadisticas/recursos/condiciones-uso.html"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "license": "https://ec.europa.eu/eurostat/about/policies/copyright"
+    }
+  ],
+  "unavailable": [],
+  "series": [
+    {
+      "source": "bde",
+      "indicator": "D_UNFKA020",
+      "period": "2024-Q1",
+      "value": 392.28,
+      "unit": "billion EUR",
+      "description": "Estadísticas Generales. PIB. Precios corrientes. CVEC. España"
+    },
+    {
+      "source": "bde",
+      "indicator": "D_UNFKA020",
+      "period": "2024-Q2",
+      "value": 396.244,
+      "unit": "billion EUR",
+      "description": "Estadísticas Generales. PIB. Precios corrientes. CVEC. España"
+    },
+    {
+      "source": "bde",
+      "indicator": "D_UNFKA020",
+      "period": "2024-Q3",
+      "value": 401.003,
+      "unit": "billion EUR",
+      "description": "Estadísticas Generales. PIB. Precios corrientes. CVEC. España"
+    },
+    {
+      "source": "bde",
+      "indicator": "D_UNFKA020",
+      "period": "2024-Q4",
+      "value": 409.061,
+      "unit": "billion EUR",
+      "description": "Estadísticas Generales. PIB. Precios corrientes. CVEC. España"
+    },
+    {
+      "source": "eurostat",
+      "indicator": "gov_10a_main:TE",
+      "period": "2024",
+      "value": 725122.0,
+      "unit": "million EUR",
+      "description": "Gastos totales de las AAPP (ES, 2024)"
+    },
+    {
+      "source": "eurostat",
+      "indicator": "gov_10a_main:TR",
+      "period": "2024",
+      "value": 674315.0,
+      "unit": "million EUR",
+      "description": "Ingresos totales de las AAPP (ES, 2024)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "FP.CPI.TOTL",
+      "period": "2024",
+      "value": 131.50704198411,
+      "unit": "",
+      "description": "Consumer price index (2010 = 100)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "GC.DOD.TOTL.GD.ZS",
+      "period": "2024",
+      "value": 105.639074777338,
+      "unit": "",
+      "description": "Central government debt, total (% of GDP)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "NY.GDP.MKTP.CN",
+      "period": "2024",
+      "value": 1594330000000.0,
+      "unit": "major currency units",
+      "description": "GDP (current LCU)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "SL.UEM.TOTL.ZS",
+      "period": "2024",
+      "value": 11.4,
+      "unit": "",
+      "description": "Unemployment, total (% of total labor force) (modeled ILO estimate)"
+    },
+    {
+      "source": "worldbank",
+      "indicator": "SP.POP.TOTL",
+      "period": "2024",
+      "value": 48848840.0,
+      "unit": "",
+      "description": "Population, total"
+    }
+  ],
+  "checksum": "14b243006c6fb8c63286be78f99e61ecd69ddf016160d3cf369c42bfe8406f73"
+}

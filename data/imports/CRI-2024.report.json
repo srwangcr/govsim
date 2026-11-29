@@ -1,0 +1,92 @@
+{
+  "bindings": [
+    {
+      "canonical": "gdpNominalLocal",
+      "method": [],
+      "minorUnits": 4981917350000000,
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "NY.GDP.MKTP.CN",
+      "unit": "majorCurrency",
+      "value": 49819173500000.0,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    },
+    {
+      "canonical": "unemploymentRate",
+      "method": [
+        "percent_to_rate"
+      ],
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "SL.UEM.TOTL.ZS",
+      "unit": "ratio",
+      "value": 0.06936,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    },
+    {
+      "canonical": "population",
+      "method": [],
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "SP.POP.TOTL",
+      "unit": "count",
+      "value": 5129910.0,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    },
+    {
+      "canonical": "cpi",
+      "method": [],
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "FP.CPI.TOTL",
+      "unit": "index",
+      "value": 143.102254014445,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    }
+  ],
+  "calibration": {
+    "gdpNominal": {
+      "description": "PIB nominal anual del Banco Mundial repartido en 4 trimestres",
+      "method": [
+        "unit_scale:1",
+        "annual_to_quarterly:flow"
+      ],
+      "minorUnits": 1245479337500000,
+      "period": "2024",
+      "source": "worldbank",
+      "sourceIndicator": "NY.GDP.MKTP.CN",
+      "value": 12454793375000.0
+    }
+  },
+  "country": "CRI",
+  "retrievedAt": "2026-11-28T05:21:40+00:00",
+  "schemaVersion": "1.0.0",
+  "snapshotChecksum": "bf066546b38b94caba4f9ee7b0163192676245d81dab585790624d6b62db8416",
+  "sources": [
+    {
+      "id": "worldbank",
+      "license": "https://datahelpdesk.worldbank.org/knowledgebase/articles/119890-what-is-the-license",
+      "name": "World Bank Open Data"
+    }
+  ],
+  "unavailable": [
+    {
+      "indicator": "GC.DOD.TOTL.GD.ZS",
+      "reason": "sin observaciones en la ventana consultada",
+      "source": "worldbank"
+    }
+  ],
+  "year": 2024
+}

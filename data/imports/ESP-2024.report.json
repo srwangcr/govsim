@@ -1,0 +1,146 @@
+{
+  "bindings": [
+    {
+      "canonical": "gdpNominalLocal",
+      "method": [],
+      "minorUnits": 159433000000000,
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "NY.GDP.MKTP.CN",
+      "unit": "majorCurrency",
+      "value": 1594330000000.0,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    },
+    {
+      "canonical": "unemploymentRate",
+      "method": [
+        "percent_to_rate"
+      ],
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "SL.UEM.TOTL.ZS",
+      "unit": "ratio",
+      "value": 0.114,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    },
+    {
+      "canonical": "population",
+      "method": [],
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "SP.POP.TOTL",
+      "unit": "count",
+      "value": 48848840.0,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    },
+    {
+      "canonical": "cpi",
+      "method": [],
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "FP.CPI.TOTL",
+      "unit": "index",
+      "value": 131.50704198411,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    },
+    {
+      "canonical": "publicDebt",
+      "method": [
+        "percent_to_rate"
+      ],
+      "period": {
+        "year": 2024,
+        "quarter": 4
+      },
+      "source": "worldbank",
+      "sourceIndicator": "GC.DOD.TOTL.GD.ZS",
+      "unit": "ratio",
+      "value": 1.05639074777338,
+      "vintage": "2026-11-28T05:21:40+00:00"
+    }
+  ],
+  "calibration": {
+    "gdpNominal": {
+      "description": "PIB nominal trimestral del Banco de España, miles de millones de EUR",
+      "method": [
+        "unit_scale:1000000000",
+        "quarterly_source"
+      ],
+      "minorUnits": 40906100000000,
+      "period": "2024-Q4",
+      "source": "bde",
+      "sourceIndicator": "D_UNFKA020",
+      "value": 409061000000.0
+    },
+    "publicDebtRatio": {
+      "description": "Deuda pública como fracción del PIB (World Bank)",
+      "method": [
+        "unit_scale:1",
+        "percent_to_rate"
+      ],
+      "period": "2024",
+      "source": "worldbank",
+      "sourceIndicator": "GC.DOD.TOTL.GD.ZS",
+      "value": 1.05639074777338
+    },
+    "publicExpenditure": {
+      "description": "Gastos ejecutados de las AAPP (Eurostat, MIO_EUR)",
+      "method": [
+        "unit_scale:1000000",
+        "annual_to_quarterly:flow"
+      ],
+      "minorUnits": 18128050000000,
+      "period": "2024",
+      "source": "eurostat",
+      "sourceIndicator": "gov_10a_main:TE",
+      "value": 181280500000.0
+    },
+    "publicRevenue": {
+      "description": "Ingresos ejecutados de las AAPP (Eurostat, MIO_EUR)",
+      "method": [
+        "unit_scale:1000000",
+        "annual_to_quarterly:flow"
+      ],
+      "minorUnits": 16857875000000,
+      "period": "2024",
+      "source": "eurostat",
+      "sourceIndicator": "gov_10a_main:TR",
+      "value": 168578750000.0
+    }
+  },
+  "country": "ESP",
+  "retrievedAt": "2026-11-28T05:21:40+00:00",
+  "schemaVersion": "1.0.0",
+  "snapshotChecksum": "14b243006c6fb8c63286be78f99e61ecd69ddf016160d3cf369c42bfe8406f73",
+  "sources": [
+    {
+      "id": "worldbank",
+      "license": "https://datahelpdesk.worldbank.org/knowledgebase/articles/119890-what-is-the-license",
+      "name": "World Bank Open Data"
+    },
+    {
+      "id": "bde",
+      "license": "https://www.bde.es/webbe/es/estadisticas/recursos/condiciones-uso.html",
+      "name": "Banco de España"
+    },
+    {
+      "id": "eurostat",
+      "license": "https://ec.europa.eu/eurostat/about/policies/copyright",
+      "name": "Eurostat"
+    }
+  ],
+  "unavailable": [],
+  "year": 2024
+}

@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Motor Rust + evidencia TRL 6
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Formato
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests (incluye calibración con snapshots reales)
+        run: cargo test --workspace
+      - name: Compilación WASM
+        run: cargo build -p govsim-wasm --target wasm32-unknown-unknown --release
+
+  ingestion:
+    name: Snapshots versionados e importación reproducible
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: govsim
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "psql -U postgres -d govsim -c 'select 1'"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verificar SHA-256 de los snapshots
+        run: python3 tools/fetch_indicators.py --check
+      - name: Verificar informes generados
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/govsim-reports
+          for country in ESP CRI; do
+            cargo run -q -p data-pipeline --bin govsim-ingest -- \
+              --snapshot "data/snapshots/${country}-2024.json" \
+              --manifest data/ingest/manifest.json \
+              --minor-unit 2 \
+              --report "/tmp/govsim-reports/${country}-2024.report.json"
+            diff -u "data/imports/${country}-2024.report.json" \
+              "/tmp/govsim-reports/${country}-2024.report.json"
+          done
+      - name: Aplicar migración e importaciones en PostgreSQL 16
+        env:
+          PGPASSWORD: test
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null
+          psql -h localhost -U postgres -d govsim -v ON_ERROR_STOP=1 -q -f db/migrations/0001_init.sql
+          for sql in data/imports/*.sql; do
+            psql -h localhost -U postgres -d govsim -v ON_ERROR_STOP=1 -q -f "$sql"
+          done
+          test "$(psql -h localhost -U postgres -d govsim -Atc 'SELECT count(*) FROM data_imports')" -eq 4
+
+  web:
+    name: Contratos y aplicación web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  api:
+    name: API .NET
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet build apps/api/GovSim.Api -c Release
+
+  infra:
+    name: Infraestructura local
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar compose
+        run: docker compose -f infra/docker-compose.yml config --quiet
